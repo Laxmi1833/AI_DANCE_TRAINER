@@ -36,6 +36,14 @@ function Practice() {
             .catch(err => console.error("Camera Error:", err));
     }, []);
 
+    // Reset sequence on start
+    useEffect(() => {
+        fetch(`http://127.0.0.1:8000/start`, { method: "POST" })
+            .then(res => res.json())
+            .then(data => console.log(data.message))
+            .catch(err => console.error("Start Error:", err));
+    }, [step]);
+
     // Capture Loop
     useEffect(() => {
         if (!isCapturing) return;
